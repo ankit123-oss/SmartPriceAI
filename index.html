@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SmartPrice AI — Intelligent Pricing for Local Businesses</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- ============================
+     NAVBAR
+     ============================ -->
+<nav class="navbar" id="navbar">
+  <div class="nav-logo">
+    <div class="logo-icon">💡</div>
+    SmartPrice <span>AI</span>
+  </div>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+
+  <div class="nav-actions">
+    <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+    <a href="register.html" class="btn btn-primary btn-sm">Get Started</a>
+    <div class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- ============================
+     HERO SECTION
+     ============================ -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge">
+        🚀 AI-Powered Pricing Platform
+      </div>
+      <h1>
+        Smart Pricing for <span>Local Businesses</span>
+      </h1>
+      <p>
+        Stop guessing your prices. SmartPrice AI analyzes your costs,
+        competitor prices, and market demand to suggest the perfect
+        selling price — maximizing your profit every time.
+      </p>
+      <div class="hero-actions">
+        <a href="register.html" class="btn btn-primary btn-lg">
+          <i class="fas fa-rocket"></i> Start Free Today
+        </a>
+        <a href="#features" class="btn btn-outline-white btn-lg">
+          <i class="fas fa-play-circle"></i> See How It Works
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <h3>10K+</h3>
+          <p>Shop Owners</p>
+        </div>
+        <div class="hero-stat">
+          <h3>50K+</h3>
+          <p>Products Priced</p>
+        </div>
+        <div class="hero-stat">
+          <h3>32%</h3>
+          <p>Avg Profit Boost</p>
+        </div>
+        <div class="hero-stat">
+          <h3>99%</h3>
+          <p>Satisfaction Rate</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================
+     HOW IT WORKS
+     ============================ -->
+<section class="section" style="background: var(--white);">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">How It Works</span>
+      <h2>3 Simple Steps to Smart Pricing</h2>
+      <p>Get your perfect price in under 60 seconds</p>
+    </div>
+    <div class="grid-3">
+      <div class="how-card" style="text-align:center; padding: 40px 24px;">
+        <div style="width:70px;height:70px;background:var(--primary-light);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:1.8rem;">📝</div>
+        <div style="background:var(--primary);color:white;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-weight:700;font-size:0.85rem;">1</div>
+        <h4 style="margin-bottom:12px;">Enter Product Details</h4>
+        <p style="font-size:0.9rem;">Add your cost price, expenses, competitor price, and demand level in seconds.</p>
+      </div>
+      <div class="how-card" style="text-align:center; padding: 40px 24px;">
+        <div style="width:70px;height:70px;background:var(--secondary-light);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:1.8rem;">🤖</div>
+        <div style="background:var(--secondary);color:white;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-weight:700;font-size:0.85rem;">2</div>
+        <h4 style="margin-bottom:12px;">AI Calculates Price</h4>
+        <p style="font-size:0.9rem;">Our smart algorithm analyzes all factors and generates the optimal selling price.</p>
+      </div>
+      <div class="how-card" style="text-align:center; padding: 40px 24px;">
+        <div style="width:70px;height:70px;background:#ede9fe;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:1.8rem;">📈</div>
+        <div style="background:var(--accent);color:white;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-weight:700;font-size:0.85rem;">3</div>
+        <h4 style="margin-bottom:12px;">Maximize Your Profit</h4>
+        <p style="font-size:0.9rem;">Get smart business tips, discount prices, and competitor insights to grow faster.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================
+     FEATURES SECTION
+     ============================ -->
+<section class="section features" id="features">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Features</span>
+      <h2>Everything You Need to Price Smarter</h2>
+      <p>Powerful tools designed specifically for local shopkeepers and small businesses</p>
+    </div>
+    <div class="grid-3">
+      <div class="feature-card">
+        <div class="feature-icon blue">💰</div>
+        <h4>AI Price Suggestion</h4>
+        <p>Get intelligent selling price recommendations based on your cost, demand level, and market conditions.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon green">📊</div>
+        <h4>Profit Calculator</h4>
+        <p>Instantly see your profit amount, profit margin %, and minimum safe price for every product.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon purple">🏪</div>
+        <h4>Competitor Analysis</h4>
+        <p>Compare your price against competitors and get strategic advice on how to position your product.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon orange">🔥</div>
+        <h4>Demand-Based Pricing</h4>
+        <p>Automatically adjust prices based on demand level — High, Medium, or Low — to maximize revenue.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon blue">🏷️</div>
+        <h4>Discount Price Generator</h4>
+        <p>Generate attractive discount offers while still maintaining healthy profit margins on every sale.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon green">💡</div>
+        <h4>Smart Business Tips</h4>
+        <p>Receive personalized business suggestions based on your stock level, demand, and pricing data.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================
+     BENEFITS SECTION
+     ============================ -->
+<section class="section" style="background: linear-gradient(135deg, #0f172a, #1e3a5f);">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag" style="background:rgba(37,99,235,0.3);color:#93c5fd;">Why SmartPrice AI</span>
+      <h2 style="color:white;">Built for Indian Shop Owners</h2>
+      <p style="color:#94a3b8;">We understand the challenges of running a local business in a competitive market</p>
+    </div>
+    <div class="grid-4">
+      <div style="text-align:center;padding:24px 16px;">
+        <div style="font-size:2.5rem;margin-bottom:16px;">⚡</div>
+        <h4 style="color:white;margin-bottom:8px;">Instant Results</h4>
+        <p style="font-size:0.85rem;color:#64748b;">Get pricing results in under 5 seconds</p>
+      </div>
+      <div style="text-align:center;padding:24px 16px;">
+        <div style="font-size:2.5rem;margin-bottom:16px;">🔒</div>
+        <h4 style="color:white;margin-bottom:8px;">100% Secure</h4>
+        <p style="font-size:0.85rem;color:#64748b;">Your business data is fully encrypted</p>
+      </div>
+      <div style="text-align:center;padding:24px 16px;">
+        <div style="font-size:2.5rem;margin-bottom:16px;">📱</div>
+        <h4 style="color:white;margin-bottom:8px;">Mobile Friendly</h4>
+        <p style="font-size:0.85rem;color:#64748b;">Works perfectly on any device</p>
+      </div>
+      <div style="text-align:center;padding:24px 16px;">
+        <div style="font-size:2.5rem;margin-bottom:16px;">🆓</div>
+        <h4 style="color:white;margin-bottom:8px;">Free to Start</h4>
+        <p style="font-size:0.85rem;color:#64748b;">No credit card required to begin</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================
+     PRICING SECTION
+     ============================ -->
+<section class="section pricing" id="pricing">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Pricing Plans</span>
+      <h2>Simple & Transparent Pricing</h2>
+      <p>Choose the plan that fits your business needs</p>
+    </div>
+    <div class="grid-3" style="align-items:start;">
+
+      <!-- Free Plan -->
+      <div class="pricing-card">
+        <div class="plan-name">Free</div>
+        <div class="plan-price">₹0 <span>/month</span></div>
+        <div class="plan-desc">Perfect for getting started</div>
+        <ul class="plan-features">
+          <li><span class="check">✓</span> 5 Products per month</li>
+          <li><span class="check">✓</span> Basic price calculation</li>
+          <li><span class="check">✓</span> Profit margin analysis</li>
+          <li><span class="cross">✗</span> Competitor analysis</li>
+          <li><span class="cross">✗</span> Business tips</li>
+          <li><span class="cross">✗</span> Product history</li>
+          <li><span class="cross">✗</span> Priority support</li>
+        </ul>
+        <a href="register.html" class="btn btn-outline btn-block">Get Started Free</a>
+      </div>
+
+      <!-- Pro Plan -->
+      <div class="pricing-card popular">
+        <div class="popular-badge">⭐ Most Popular</div>
+        <div class="plan-name">Pro</div>
+        <div class="plan-price">₹299 <span>/month</span></div>
+        <div class="plan-desc">Best for growing businesses</div>
+        <ul class="plan-features">
+          <li><span class="check">✓</span> Unlimited products</li>
+          <li><span class="check">✓</span> Advanced AI pricing</li>
+          <li><span class="check">✓</span> Competitor analysis</li>
+          <li><span class="check">✓</span> Smart business tips</li>
+          <li><span class="check">✓</span> Full product history</li>
+          <li><span class="check">✓</span> Discount generator</li>
+          <li><span class="cross">✗</span> Advanced analytics</li>
+        </ul>
+        <a href="register.html" class="btn btn-primary btn-block">Start Pro Plan</a>
+      </div>
+
+      <!-- Business Plan -->
+      <div class="pricing-card">
+        <div class="plan-name">Business</div>
+        <div class="plan-price">₹799 <span>/month</span></div>
+        <div class="plan-desc">For serious shop owners</div>
+        <ul class="plan-features">
+          <li><span class="check">✓</span> Everything in Pro</li>
+          <li><span class="check">✓</span> Advanced analytics</li>
+          <li><span class="check">✓</span> Revenue reports</li>
+          <li><span class="check">✓</span> Multi-shop support</li>
+          <li><span class="check">✓</span> Priority support</li>
+          <li><span class="check">✓</span> Custom categories</li>
+          <li><span class="check">✓</span> API access</li>
+        </ul>
+        <a href="register.html" class="btn btn-outline btn-block">Start Business Plan</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================
+     TESTIMONIALS
+     ============================ -->
+<section class="section" style="background:var(--white);">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Testimonials</span>
+      <h2>Loved by Shop Owners</h2>
+      <p>See what local business owners say about SmartPrice AI</p>
+    </div>
+    <div class="grid-3">
+      <div class="card" style="padding:32px;">
+        <div style="font-size:1.5rem;margin-bottom:16px;">⭐⭐⭐⭐⭐</div>
+        <p style="font-size:0.95rem;font-style:italic;margin-bottom:20px;color:var(--dark-3);">"SmartPrice AI helped me increase my profit by 28% in just one month. Now I never guess my prices!"</p>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="width:44px;height:44px;background:var(--primary-light);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem;">👨</div>
+          <div>
+            <div style="font-weight:700;font-size:0.9rem;color:var(--dark);">Ramesh Kumar</div>
+            <div style="font-size:0.8rem;color:var(--gray);">Grocery Store Owner, Delhi</div>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="padding:32px;">
+        <div style="font-size:1.5rem;margin-bottom:16px;">⭐⭐⭐⭐⭐</div>
+        <p style="font-size:0.95rem;font-style:italic;margin-bottom:20px;color:var(--dark-3);">"The competitor analysis feature is amazing. I can now price my products smartly and attract more customers."</p>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="width:44px;height:44px;background:var(--secondary-light);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem;">👩</div>
+          <div>
+            <div style="font-weight:700;font-size:0.9rem;color:var(--dark);">Priya Sharma</div>
+            <div style="font-size:0.8rem;color:var(--gray);">Clothing Shop, Mumbai</div>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="padding:32px;">
+        <div style="font-size:1.5rem;margin-bottom:16px;">⭐⭐⭐⭐⭐</div>
+        <p style="font-size:0.95rem;font-style:italic;margin-bottom:20px;color:var(--dark-3);">"Best investment for my electronics shop. The business tips have helped me clear old stock much faster."</p>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="width:44px;height:44px;background:#ede9fe;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem;">👨</div>
+          <div>
+            <div style="font-weight:700;font-size:0.9rem;color:var(--dark);">Suresh Patel</div>
+            <div style="font-size:0.8rem;color:var(--gray);">Electronics Shop, Ahmedabad</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================
+     CTA SECTION
+     ============================ -->
+<section class="section" style="background:linear-gradient(135deg,var(--primary),var(--secondary));">
+  <div class="container text-center">
+    <h2 style="color:white;font-size:2.5rem;margin-bottom:16px;">
+      Ready to Maximize Your Profits?
+    </h2>
+    <p style="color:rgba(255,255,255,0.8);font-size:1.1rem;margin-bottom:40px;max-width:500px;margin-left:auto;margin-right:auto;">
+      Join 10,000+ shop owners already using SmartPrice AI to make smarter pricing decisions.
+    </p>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+      <a href="register.html" class="btn btn-lg" style="background:white;color:var(--primary);font-weight:700;">
+        <i class="fas fa-rocket"></i> Start For Free
+      </a>
+      <a href="contact.html" class="btn btn-outline-white btn-lg">
+        <i class="fas fa-envelope"></i> Contact Us
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================
+     FOOTER
+     ============================ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo" style="margin-bottom:16px;">
+          <div class="logo-icon">💡</div>
+          SmartPrice <span style="color:var(--primary);">AI</span>
+        </div>
+        <p>AI-powered pricing platform helping local shopkeepers and small businesses maximize profits with smart pricing decisions.</p>
+        <div style="display:flex;gap:12px;margin-top:8px;">
+          <a href="#" style="width:36px;height:36px;background:#1e293b;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#94a3b8;font-size:0.9rem;transition:all 0.3s;" onmouseover="this.style.background='var(--primary)';this.style.color='white'" onmouseout="this.style.background='#1e293b';this.style.color='#94a3b8'"><i class="fab fa-twitter"></i></a>
+          <a href="#" style="width:36px;height:36px;background:#1e293b;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#94a3b8;font-size:0.9rem;transition:all 0.3s;" onmouseover="this.style.background='var(--primary)';this.style.color='white'" onmouseout="this.style.background='#1e293b';this.style.color='#94a3b8'"><i class="fab fa-linkedin"></i></a>
+          <a href="#" style="width:36px;height:36px;background:#1e293b;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#94a3b8;font-size:0.9rem;transition:all 0.3s;" onmouseover="this.style.background='var(--primary)';this.style.color='white'" onmouseout="this.style.background='#1e293b';this.style.color='#94a3b8'"><i class="fab fa-github"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="add-product.html">Add Product</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Refund Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 SmartPrice AI. All rights reserved.</p>
+      <p>Made with ❤️ for Indian Shop Owners</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================
+     JAVASCRIPT
+     ============================ -->
+<script>
+  // Navbar scroll effect
+  window.addEventListener('scroll', () => {
+    const navbar = document.getElementById('navbar');
+    if (window.scrollY > 20) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+  });
+
+  // Hamburger menu
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  hamburger.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+  });
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        navLinks.classList.remove('open');
+      }
+    });
+  });
+</script>
+
+</body>
+</html>

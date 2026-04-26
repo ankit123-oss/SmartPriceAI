@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard — SmartPrice AI</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- ============================
+     NAVBAR
+     ============================ -->
+<nav class="navbar" id="navbar">
+  <div class="nav-logo">
+    <div class="logo-icon" onclick="toggleSidebar()" style="cursor:pointer;">💡</div>
+    SmartPrice <span>AI</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:16px;">
+    <div style="text-align:right;">
+      <div style="font-size:0.85rem;font-weight:600;color:var(--dark);" id="userName">Loading...</div>
+      <div style="font-size:0.75rem;color:var(--gray);" id="shopName">Shop Name</div>
+    </div>
+    <div id="userAvatar" style="width:40px;height:40px;background:linear-gradient(135deg,var(--primary),var(--secondary));border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:1rem;cursor:pointer;">U</div>
+    <button onclick="logout()" class="btn btn-sm" style="background:var(--bg);border:1px solid var(--border);color:var(--gray);">
+      <i class="fas fa-sign-out-alt"></i> Logout
+    </button>
+  </div>
+</nav>
+
+<!-- ============================
+     LAYOUT
+     ============================ -->
+<div class="dashboard-wrapper">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+
+    <!-- User Card -->
+    <div style="padding:16px;margin:0 16px 16px;background:rgba(255,255,255,0.06);border-radius:12px;">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div style="width:40px;height:40px;background:linear-gradient(135deg,var(--primary),var(--secondary));border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;" id="sidebarAvatar">U</div>
+        <div>
+          <div style="color:white;font-size:0.85rem;font-weight:600;" id="sidebarName">User</div>
+          <div style="background:var(--secondary);color:white;font-size:0.65rem;padding:2px 8px;border-radius:10px;display:inline-block;margin-top:3px;" id="userPlan">Free</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Main Menu</div>
+      <a href="dashboard.html" class="sidebar-link active">
+        <span class="icon"><i class="fas fa-home"></i></span> Dashboard
+      </a>
+      <a href="add-product.html" class="sidebar-link">
+        <span class="icon"><i class="fas fa-plus-circle"></i></span> Add Product
+      </a>
+      <a href="product.html" class="sidebar-link">
+        <span class="icon"><i class="fas fa-boxes"></i></span> My Products
+      </a>
+      <a href="pricing.html" class="sidebar-link">
+        <span class="icon"><i class="fas fa-calculator"></i></span> Price Calculator
+      </a>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Account</div>
+      <a href="subscription.html" class="sidebar-link">
+        <span class="icon"><i class="fas fa-crown"></i></span> Subscription
+      </a>
+      <a href="contact.html" class="sidebar-link">
+        <span class="icon"><i class="fas fa-headset"></i></span> Support
+      </a>
+      <a href="#" onclick="logout()" class="sidebar-link">
+        <span class="icon"><i class="fas fa-sign-out-alt"></i></span> Logout
+      </a>
+    </div>
+
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- Page Header -->
+    <div class="page-header">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;">
+        <div>
+          <h2>Welcome back, <span id="welcomeName" style="color:var(--primary);">User</span> 👋</h2>
+          <p>Here's what's happening with your shop today</p>
+        </div>
+        <a href="add-product.html" class="btn btn-primary">
+          <i class="fas fa-plus"></i> Add New Product
+        </a>
+      </div>
+    </div>
+
+    <!-- Alert -->
+    <div class="alert" id="alertBox"></div>
+
+    <!-- STAT CARDS -->
+    <div class="grid-4" style="margin-bottom:32px;">
+      <div class="stat-card">
+        <div class="stat-icon blue"><i class="fas fa-boxes" style="color:var(--primary);"></i></div>
+        <div class="stat-info">
+          <h3 id="totalProducts">0</h3>
+          <p>Total Products</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon green"><i class="fas fa-rupee-sign" style="color:var(--secondary);"></i></div>
+        <div class="stat-info">
+          <h3 id="totalProfit">₹0</h3>
+          <p>Est. Total Profit</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon purple"><i class="fas fa-chart-line" style="color:var(--accent);"></i></div>
+        <div class="stat-info">
+          <h3 id="avgMargin">0%</h3>
+          <p>Avg Profit Margin</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon orange"><i class="fas fa-crown" style="color:var(--warning);"></i></div>
+        <div class="stat-info">
+          <h3 id="planName">Free</h3>
+          <p>Current Plan</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUICK ACTIONS -->
+    <div class="card" style="margin-bottom:32px;">
+      <div class="card-header">
+        <div class="card-title">⚡ Quick Actions</div>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="add-product.html" class="btn btn-primary">
+          <i class="fas fa-plus"></i> Add Product
+        </a>
+        <a href="pricing.html" class="btn btn-secondary">
+          <i class="fas fa-calculator"></i> Quick Price Check
+        </a>
+        <a href="product.html" class="btn btn-outline">
+          <i class="fas fa-history"></i> View History
+        </a>
+        <a href="subscription.html" class="btn" style="background:var(--bg);border:1px solid var(--border);color:var(--dark-3);">
+          <i class="fas fa-crown" style="color:var(--warning);"></i> Upgrade Plan
+        </a>
+      </div>
+    </div>
+
+    <!-- RECENT PRODUCTS TABLE -->
+    <div class="table-wrapper">
+      <div class="table-header">
+        <div class="card-title">📦 Recent Products</div>
+        <a href="product.html" class="btn btn-sm btn-outline">View All</a>
+      </div>
+      <div id="productsTableBody">
+        <!-- Filled by JS -->
+        <div style="padding:60px;text-align:center;color:var(--gray);">
+          <div style="font-size:3rem;margin-bottom:16px;">📦</div>
+          <h4 style="color:var(--gray-light);margin-bottom:8px;">No products yet</h4>
+          <p style="font-size:0.9rem;">Add your first product to see pricing results here</p>
+          <a href="add-product.html" class="btn btn-primary" style="margin-top:16px;">
+            <i class="fas fa-plus"></i> Add First Product
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- TIPS SECTION -->
+    <div style="margin-top:32px;" id="tipsSection"></div>
+
+  </main>
+</div>
+
+<script src="auth.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>

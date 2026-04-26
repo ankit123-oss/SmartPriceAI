@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register — SmartPrice AI</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body>
+
+<div class="auth-wrapper">
+
+  <!-- LEFT SIDE -->
+  <div class="auth-left">
+    <div class="auth-left-content">
+      <div class="nav-logo" style="justify-content:center;margin-bottom:32px;">
+        <div class="logo-icon">💡</div>
+        <span style="color:white;font-size:1.5rem;">SmartPrice <span style="color:#60a5fa;">AI</span></span>
+      </div>
+      <h2>Start Pricing Smarter Today</h2>
+      <p>Join thousands of shop owners who use AI to maximize their profits every single day.</p>
+      <div class="auth-features">
+        <div class="auth-feature-item">
+          <div class="icon">💰</div>
+          <span>AI-powered price suggestions in seconds</span>
+        </div>
+        <div class="auth-feature-item">
+          <div class="icon">📊</div>
+          <span>Instant profit margin & analysis</span>
+        </div>
+        <div class="auth-feature-item">
+          <div class="icon">🏪</div>
+          <span>Competitor price comparison</span>
+        </div>
+        <div class="auth-feature-item">
+          <div class="icon">💡</div>
+          <span>Smart business tips & suggestions</span>
+        </div>
+        <div class="auth-feature-item">
+          <div class="icon">🆓</div>
+          <span>Free plan — no credit card needed</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT SIDE -->
+  <div class="auth-right">
+    <div class="auth-box">
+
+      <div class="auth-logo">
+        <div class="logo-icon">💡</div>
+        SmartPrice <span style="color:var(--primary);">AI</span>
+      </div>
+
+      <h2>Create Your Account</h2>
+      <p class="subtitle">Set up your shop and start pricing smarter</p>
+
+      <!-- Alert -->
+      <div class="alert" id="alertBox"></div>
+
+      <!-- Form -->
+      <div id="registerForm">
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">Full Name *</label>
+            <div class="input-icon-wrap">
+              <span class="icon"><i class="fas fa-user"></i></span>
+              <input type="text" id="fullName" class="form-control" placeholder="Rahul Sharma"/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Shop Name *</label>
+            <div class="input-icon-wrap">
+              <span class="icon"><i class="fas fa-store"></i></span>
+              <input type="text" id="shopName" class="form-control" placeholder="Sharma General Store"/>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Email Address *</label>
+          <div class="input-icon-wrap">
+            <span class="icon"><i class="fas fa-envelope"></i></span>
+            <input type="email" id="email" class="form-control" placeholder="rahul@gmail.com"/>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">Mobile Number *</label>
+            <div class="input-icon-wrap">
+              <span class="icon"><i class="fas fa-phone"></i></span>
+              <input type="tel" id="mobile" class="form-control" placeholder="9876543210"/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Shop Type *</label>
+            <select id="shopType" class="form-control">
+              <option value="">Select shop type</option>
+              <option value="Grocery">🛒 Grocery</option>
+              <option value="Electronics">📱 Electronics</option>
+              <option value="Clothing">👕 Clothing</option>
+              <option value="Medical">💊 Medical</option>
+              <option value="Stationery">📚 Stationery</option>
+              <option value="Food">🍔 Food</option>
+              <option value="Other">🏪 Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Password *</label>
+          <div class="input-icon-wrap">
+            <span class="icon"><i class="fas fa-lock"></i></span>
+            <input type="password" id="password" class="form-control" placeholder="Min 6 characters"/>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Confirm Password *</label>
+          <div class="input-icon-wrap">
+            <span class="icon"><i class="fas fa-lock"></i></span>
+            <input type="password" id="confirmPassword" class="form-control" placeholder="Repeat your password"/>
+          </div>
+        </div>
+
+        <div style="margin-bottom:20px;">
+          <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:0.85rem;color:var(--gray);">
+            <input type="checkbox" id="agreeTerms" style="margin-top:3px;accent-color:var(--primary);"/>
+            I agree to the <a href="#" style="color:var(--primary);margin:0 4px;">Terms of Service</a> and <a href="#" style="color:var(--primary);margin:0 4px;">Privacy Policy</a>
+          </label>
+        </div>
+
+        <button class="btn btn-primary btn-block btn-lg" onclick="registerUser()" id="registerBtn">
+          <i class="fas fa-user-plus"></i> Create Account
+        </button>
+
+        <p style="text-align:center;margin-top:24px;font-size:0.9rem;color:var(--gray);">
+          Already have an account?
+          <a href="login.html" style="color:var(--primary);font-weight:600;"> Sign In</a>
+        </p>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const API = 'http://localhost:5000/api';
+
+  function showAlert(message, type) {
+    const box = document.getElementById('alertBox');
+    box.className = `alert alert-${type} show`;
+    box.innerHTML = `<i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i> ${message}`;
+    setTimeout(() => box.classList.remove('show'), 5000);
+  }
+
+  async function registerUser() {
+    const fullName = document.getElementById('fullName').value.trim();
+    const shopName = document.getElementById('shopName').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const mobile = document.getElementById('mobile').value.trim();
+    const shopType = document.getElementById('shopType').value;
+    const password = document.getElementById('password').value;
+    const confirmPassword = document.getElementById('confirmPassword').value;
+    const agreeTerms = document.getElementById('agreeTerms').checked;
+
+    // Validation
+    if (!fullName || !shopName || !email || !mobile || !shopType || !password || !confirmPassword) {
+      return showAlert('Please fill all required fields', 'error');
+    }
+    if (password !== confirmPassword) {
+      return showAlert('Passwords do not match', 'error');
+    }
+    if (password.length < 6) {
+      return showAlert('Password must be at least 6 characters', 'error');
+    }
+    if (!agreeTerms) {
+      return showAlert('Please agree to Terms of Service', 'error');
+    }
+
+    const btn = document.getElementById('registerBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="loader"></span> Creating Account...';
+
+    try {
+      const res = await fetch(`${API}/auth/register`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ fullName, shopName, email, mobile, password, shopType })
+      });
+
+      const data = await res.json();
+
+      if (data.success) {
+        localStorage.setItem('token', data.data.token);
+        localStorage.setItem('user', JSON.stringify(data.data));
+        showAlert('Account created successfully! Redirecting...', 'success');
+        setTimeout(() => window.location.href = 'dashboard.html', 1500);
+      } else {
+        showAlert(data.message || 'Registration failed', 'error');
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-user-plus"></i> Create Account';
+      }
+    } catch (err) {
+      showAlert('Cannot connect to server. Make sure backend is running.', 'error');
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fas fa-user-plus"></i> Create Account';
+    }
+  }
+</script>
+
+</body>
+</html>

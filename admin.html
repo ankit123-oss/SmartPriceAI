@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Panel — SmartPrice AI</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-logo">
+    <div class="logo-icon" onclick="toggleSidebar()" style="cursor:pointer;">💡</div>
+    SmartPrice <span>AI</span>
+    <span style="background:var(--danger);color:white;font-size:0.65rem;padding:3px 8px;border-radius:6px;margin-left:8px;font-weight:700;">ADMIN</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:16px;">
+    <div style="text-align:right;">
+      <div style="font-size:0.85rem;font-weight:600;color:var(--dark);" id="userName">Admin</div>
+      <div style="font-size:0.75rem;color:var(--gray);">Administrator</div>
+    </div>
+    <div id="userAvatar" style="width:40px;height:40px;background:linear-gradient(135deg,var(--danger),#f97316);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:1rem;">A</div>
+    <button onclick="logout()" class="btn btn-sm" style="background:var(--bg);border:1px solid var(--border);color:var(--gray);">
+      <i class="fas fa-sign-out-alt"></i> Logout
+    </button>
+  </div>
+</nav>
+
+<div class="dashboard-wrapper">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div style="padding:16px;margin:0 16px 16px;background:rgba(239,68,68,0.15);border-radius:12px;border:1px solid rgba(239,68,68,0.2);">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div style="width:40px;height:40px;background:linear-gradient(135deg,var(--danger),#f97316);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;" id="sidebarAvatar">A</div>
+        <div>
+          <div style="color:white;font-size:0.85rem;font-weight:600;" id="sidebarName">Admin</div>
+          <div style="background:var(--danger);color:white;font-size:0.65rem;padding:2px 8px;border-radius:10px;display:inline-block;margin-top:3px;">Administrator</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Admin Menu</div>
+      <a href="#" onclick="showSection('overview')" class="sidebar-link active" id="nav-overview">
+        <span class="icon"><i class="fas fa-chart-bar"></i></span> Overview
+      </a>
+      <a href="#" onclick="showSection('users')" class="sidebar-link" id="nav-users">
+        <span class="icon"><i class="fas fa-users"></i></span> All Users
+        <span class="badge-count" id="userCount">0</span>
+      </a>
+      <a href="#" onclick="showSection('products')" class="sidebar-link" id="nav-products">
+        <span class="icon"><i class="fas fa-boxes"></i></span> All Products
+        <span class="badge-count" id="productCount">0</span>
+      </a>
+      <a href="#" onclick="showSection('messages')" class="sidebar-link" id="nav-messages">
+        <span class="icon"><i class="fas fa-envelope"></i></span> Messages
+      </a>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">System</div>
+      <a href="dashboard.html" class="sidebar-link">
+        <span class="icon"><i class="fas fa-home"></i></span> User Dashboard
+      </a>
+      <a href="#" onclick="logout()" class="sidebar-link">
+        <span class="icon"><i class="fas fa-sign-out-alt"></i></span> Logout
+      </a>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <div class="alert" id="alertBox"></div>
+
+    <!-- ============================
+         OVERVIEW SECTION
+         ============================ -->
+    <div id="section-overview">
+
+      <div class="page-header">
+        <h2>📊 Admin Overview</h2>
+        <p>Platform statistics and insights at a glance</p>
+      </div>
+
+      <!-- STAT CARDS -->
+      <div class="grid-4" style="margin-bottom:32px;">
+        <div class="stat-card">
+          <div class="stat-icon blue"><i class="fas fa-users" style="color:var(--primary);"></i></div>
+          <div class="stat-info">
+            <h3 id="stat-totalUsers">0</h3>
+            <p>Total Users</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green"><i class="fas fa-boxes" style="color:var(--secondary);"></i></div>
+          <div class="stat-info">
+            <h3 id="stat-totalProducts">0</h3>
+            <p>Total Products</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon purple"><i class="fas fa-crown" style="color:var(--accent);"></i></div>
+          <div class="stat-info">
+            <h3 id="stat-paidUsers">0</h3>
+            <p>Paid Subscribers</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon orange"><i class="fas fa-rupee-sign" style="color:var(--warning);"></i></div>
+          <div class="stat-info">
+            <h3 id="stat-revenue">₹0</h3>
+            <p>Est. Revenue</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subscription Breakdown -->
+      <div class="grid-2" style="margin-bottom:32px;">
+        <div class="card" style="padding:28px;">
+          <div class="card-header">
+            <div class="card-title">👑 Subscription Breakdown</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:16px;margin-top:8px;">
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+                <span style="font-size:0.9rem;color:var(--dark-3);">Free Plan</span>
+                <span style="font-weight:700;color:var(--dark);" id="sub-free">0</span>
+              </div>
+              <div style="height:8px;background:var(--border);border-radius:4px;overflow:hidden;">
+                <div id="bar-free" style="height:100%;background:var(--gray-light);border-radius:4px;width:0%;transition:width 1s ease;"></div>
+              </div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+                <span style="font-size:0.9rem;color:var(--dark-3);">Pro Plan</span>
+                <span style="font-weight:700;color:var(--primary);" id="sub-pro">0</span>
+              </div>
+              <div style="height:8px;background:var(--border);border-radius:4px;overflow:hidden;">
+                <div id="bar-pro" style="height:100%;background:var(--primary);border-radius:4px;width:0%;transition:width 1s ease;"></div>
+              </div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+                <span style="font-size:0.9rem;color:var(--dark-3);">Business Plan</span>
+                <span style="font-weight:700;color:var(--secondary);" id="sub-business">0</span>
+              </div>
+              <div style="height:8px;background:var(--border);border-radius:4px;overflow:hidden;">
+                <div id="bar-business" style="height:100%;background:var(--secondary);border-radius:4px;width:0%;transition:width 1s ease;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="padding:28px;">
+          <div class="card-header">
+            <div class="card-title">⚡ Quick Admin Actions</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px;margin-top:8px;">
+            <button onclick="showSection('users')" class="btn btn-outline" style="justify-content:flex-start;gap:12px;">
+              <i class="fas fa-users" style="color:var(--primary);width:20px;"></i> Manage All Users
+            </button>
+            <button onclick="showSection('products')" class="btn btn-outline" style="justify-content:flex-start;gap:12px;">
+              <i class="fas fa-boxes" style="color:var(--secondary);width:20px;"></i> View All Products
+            </button>
+            <button onclick="showSection('messages')" class="btn btn-outline" style="justify-content:flex-start;gap:12px;">
+              <i class="fas fa-envelope" style="color:var(--accent);width:20px;"></i> Read Messages
+            </button>
+            <button onclick="loadStats()" class="btn btn-outline" style="justify-content:flex-start;gap:12px;">
+              <i class="fas fa-sync" style="color:var(--warning);width:20px;"></i> Refresh Stats
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Users -->
+      <div class="table-wrapper" style="margin-bottom:24px;">
+        <div class="table-header">
+          <div class="card-title">👥 Recent Registrations</div>
+          <button onclick="showSection('users')" class="btn btn-sm btn-outline">View All</button>
+        </div>
+        <div id="recentUsersTable">
+          <div style="padding:40px;text-align:center;color:var(--gray);">
+            <div style="font-size:1.5rem;margin-bottom:8px;">⏳</div>
+            <p>Loading...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Products -->
+      <div class="table-wrapper">
+        <div class="table-header">
+          <div class="card-title">📦 Recent Products Added</div>
+          <button onclick="showSection('products')" class="btn btn-sm btn-outline">View All</button>
+        </div>
+        <div id="recentProductsTable">
+          <div style="padding:40px;text-align:center;color:var(--gray);">
+            <div style="font-size:1.5rem;margin-bottom:8px;">⏳</div>
+            <p>Loading...</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ============================
+         USERS SECTION
+         ============================ -->
+    <div id="section-users" style="display:none;">
+      <div class="page-header">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;">
+          <div>
+            <h2>👥 All Users</h2>
+            <p>Manage all registered shop owners</p>
+          </div>
+          <button onclick="loadAllUsers()" class="btn btn-outline">
+            <i class="fas fa-sync"></i> Refresh
+          </button>
+        </div>
+      </div>
+
+      <!-- Search -->
+      <div class="card" style="margin-bottom:24px;padding:20px;">
+        <div class="input-icon-wrap">
+          <span class="icon"><i class="fas fa-search"></i></span>
+          <input type="text" id="userSearchInput" class="form-control" placeholder="Search users by name, email or shop..." oninput="filterUsers()"/>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <div class="table-header">
+          <div class="card-title">📋 Registered Users</div>
+          <span class="badge badge-primary" id="usersTableCount">0 users</span>
+        </div>
+        <div id="allUsersTable">
+          <div style="padding:40px;text-align:center;color:var(--gray);">⏳ Loading users...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================
+         PRODUCTS SECTION
+         ============================ -->
+    <div id="section-products" style="display:none;">
+      <div class="page-header">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;">
+          <div>
+            <h2>📦 All Products</h2>
+            <p>View all products added by shop owners</p>
+          </div>
+          <button onclick="loadAllProducts()" class="btn btn-outline">
+            <i class="fas fa-sync"></i> Refresh
+          </button>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <div class="table-header">
+          <div class="card-title">📋 Product List</div>
+          <span class="badge badge-primary" id="productsTableCount">0 products</span>
+        </div>
+        <div id="allProductsTable">
+          <div style="padding:40px;text-align:center;color:var(--gray);">⏳ Loading products...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================
+         MESSAGES SECTION
+         ============================ -->
+    <div id="section-messages" style="display:none;">
+      <div class="page-header">
+        <h2>📬 Contact Messages</h2>
+        <p>Messages received from the contact form</p>
+      </div>
+      <div id="messagesContainer">
+        <div style="padding:40px;text-align:center;color:var(--gray);">⏳ Loading messages...</div>
+      </div>
+    </div>
+
+    <!-- Delete User Modal -->
+    <div id="deleteUserModal" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);z-index:9999;align-items:center;justify-content:center;">
+      <div style="background:white;border-radius:16px;padding:32px;max-width:400px;width:90%;text-align:center;">
+        <div style="font-size:3rem;margin-bottom:16px;">⚠️</div>
+        <h3 style="margin-bottom:8px;">Delete User?</h3>
+        <p style="color:var(--gray);font-size:0.9rem;margin-bottom:24px;">This will permanently delete the user and all their products. This action cannot be undone.</p>
+        <div style="display:flex;gap:12px;justify-content:center;">
+          <button onclick="closeDeleteUserModal()" class="btn btn-outline">Cancel</button>
+          <button onclick="confirmDeleteUser()" class="btn btn-danger" id="confirmDeleteUserBtn">Delete User</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="auth.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

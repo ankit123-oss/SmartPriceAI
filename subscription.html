@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Subscription — SmartPrice AI</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-logo">
+    <div class="logo-icon" onclick="toggleSidebar()" style="cursor:pointer;">💡</div>
+    SmartPrice <span>AI</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:16px;">
+    <div style="text-align:right;">
+      <div style="font-size:0.85rem;font-weight:600;color:var(--dark);" id="userName">Loading...</div>
+      <div style="font-size:0.75rem;color:var(--gray);" id="shopName">Shop Name</div>
+    </div>
+    <div id="userAvatar" style="width:40px;height:40px;background:linear-gradient(135deg,var(--primary),var(--secondary));border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:1rem;">U</div>
+    <button onclick="logout()" class="btn btn-sm" style="background:var(--bg);border:1px solid var(--border);color:var(--gray);">
+      <i class="fas fa-sign-out-alt"></i> Logout
+    </button>
+  </div>
+</nav>
+
+<div class="dashboard-wrapper">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div style="padding:16px;margin:0 16px 16px;background:rgba(255,255,255,0.06);border-radius:12px;">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div style="width:40px;height:40px;background:linear-gradient(135deg,var(--primary),var(--secondary));border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;" id="sidebarAvatar">U</div>
+        <div>
+          <div style="color:white;font-size:0.85rem;font-weight:600;" id="sidebarName">User</div>
+          <div style="background:var(--secondary);color:white;font-size:0.65rem;padding:2px 8px;border-radius:10px;display:inline-block;margin-top:3px;" id="userPlan">Free</div>
+        </div>
+      </div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Main Menu</div>
+      <a href="dashboard.html" class="sidebar-link">
+        <span class="icon"><i class="fas fa-home"></i></span> Dashboard
+      </a>
+      <a href="add-product.html" class="sidebar-link">
+        <span class="icon"><i class="fas fa-plus-circle"></i></span> Add Product
+      </a>
+      <a href="product.html" class="sidebar-link">
+        <span class="icon"><i class="fas fa-boxes"></i></span> My Products
+      </a>
+      <a href="pricing.html" class="sidebar-link">
+        <span class="icon"><i class="fas fa-calculator"></i></span> Price Calculator
+      </a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Account</div>
+      <a href="subscription.html" class="sidebar-link active">
+        <span class="icon"><i class="fas fa-crown"></i></span> Subscription
+      </a>
+      <a href="contact.html" class="sidebar-link">
+        <span class="icon"><i class="fas fa-headset"></i></span> Support
+      </a>
+      <a href="#" onclick="logout()" class="sidebar-link">
+        <span class="icon"><i class="fas fa-sign-out-alt"></i></span> Logout
+      </a>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <div class="page-header" style="text-align:center;">
+      <h2>👑 Subscription Plans</h2>
+      <p>Choose the plan that fits your business — upgrade or downgrade anytime</p>
+    </div>
+
+    <!-- Current Plan Banner -->
+    <div style="background:linear-gradient(135deg,var(--primary),var(--secondary));border-radius:16px;padding:24px 32px;margin-bottom:40px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;">
+      <div>
+        <div style="color:rgba(255,255,255,0.8);font-size:0.85rem;margin-bottom:4px;">Your Current Plan</div>
+        <div style="color:white;font-size:1.8rem;font-weight:800;" id="currentPlanName">Free Plan</div>
+        <div style="color:rgba(255,255,255,0.7);font-size:0.85rem;margin-top:4px;">Upgrade to unlock more features</div>
+      </div>
+      <div style="text-align:right;">
+        <div style="color:rgba(255,255,255,0.8);font-size:0.85rem;">Member since</div>
+        <div style="color:white;font-weight:700;" id="memberSince">2024</div>
+      </div>
+    </div>
+
+    <!-- Plans Grid -->
+    <div class="grid-3" style="align-items:start;margin-bottom:40px;">
+
+      <!-- FREE -->
+      <div class="pricing-card" id="plan-free">
+        <div class="plan-name">Free</div>
+        <div class="plan-price">₹0 <span>/month</span></div>
+        <div class="plan-desc">Get started for free</div>
+        <ul class="plan-features">
+          <li><span class="check">✓</span> 5 Products / month</li>
+          <li><span class="check">✓</span> Basic AI pricing</li>
+          <li><span class="check">✓</span> Profit calculation</li>
+          <li><span class="cross">✗</span> Competitor analysis</li>
+          <li><span class="cross">✗</span> Business tips</li>
+          <li><span class="cross">✗</span> Product history</li>
+          <li><span class="cross">✗</span> Priority support</li>
+        </ul>
+        <button class="btn btn-outline btn-block" onclick="selectPlan('Free')" id="btn-free">
+          Current Plan
+        </button>
+      </div>
+
+      <!-- PRO -->
+      <div class="pricing-card popular" id="plan-pro">
+        <div class="popular-badge">⭐ Most Popular</div>
+        <div class="plan-name">Pro</div>
+        <div class="plan-price">₹299 <span>/month</span></div>
+        <div class="plan-desc">Best for growing shops</div>
+        <ul class="plan-features">
+          <li><span class="check">✓</span> Unlimited products</li>
+          <li><span class="check">✓</span> Advanced AI pricing</li>
+          <li><span class="check">✓</span> Competitor analysis</li>
+          <li><span class="check">✓</span> Smart business tips</li>
+          <li><span class="check">✓</span> Full history</li>
+          <li><span class="check">✓</span> Discount generator</li>
+          <li><span class="cross">✗</span> Advanced analytics</li>
+        </ul>
+        <button class="btn btn-primary btn-block" onclick="selectPlan('Pro')" id="btn-pro">
+          Upgrade to Pro
+        </button>
+      </div>
+
+      <!-- BUSINESS -->
+      <div class="pricing-card" id="plan-business">
+        <div class="plan-name">Business</div>
+        <div class="plan-price">₹799 <span>/month</span></div>
+        <div class="plan-desc">For serious shop owners</div>
+        <ul class="plan-features">
+          <li><span class="check">✓</span> Everything in Pro</li>
+          <li><span class="check">✓</span> Advanced analytics</li>
+          <li><span class="check">✓</span> Revenue reports</li>
+          <li><span class="check">✓</span> Multi-shop support</li>
+          <li><span class="check">✓</span> Priority support</li>
+          <li><span class="check">✓</span> Custom categories</li>
+          <li><span class="check">✓</span> API access</li>
+        </ul>
+        <button class="btn btn-outline btn-block" onclick="selectPlan('Business')" id="btn-business">
+          Upgrade to Business
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Features Comparison -->
+    <div class="table-wrapper">
+      <div class="table-header">
+        <div class="card-title">📊 Full Feature Comparison</div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th style="text-align:center;">Free</th>
+            <th style="text-align:center;color:var(--primary);">Pro</th>
+            <th style="text-align:center;">Business</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Products per month</td>
+            <td style="text-align:center;">5</td>
+            <td style="text-align:center;font-weight:700;color:var(--primary);">Unlimited</td>
+            <td style="text-align:center;font-weight:700;">Unlimited</td>
+          </tr>
+          <tr>
+            <td>AI Price Calculation</td>
+            <td style="text-align:center;">✅</td>
+            <td style="text-align:center;">✅</td>
+            <td style="text-align:center;">✅</td>
+          </tr>
+          <tr>
+            <td>Competitor Analysis</td>
+            <td style="text-align:center;">❌</td>
+            <td style="text-align:center;">✅</td>
+            <td style="text-align:center;">✅</td>
+          </tr>
+          <tr>
+            <td>Business Tips</td>
+            <td style="text-align:center;">❌</td>
+            <td style="text-align:center;">✅</td>
+            <td style="text-align:center;">✅</td>
+          </tr>
+          <tr>
+            <td>Product History</td>
+            <td style="text-align:center;">❌</td>
+            <td style="text-align:center;">✅</td>
+            <td style="text-align:center;">✅</td>
+          </tr>
+          <tr>
+            <td>Advanced Analytics</td>
+            <td style="text-align:center;">❌</td>
+            <td style="text-align:center;">❌</td>
+            <td style="text-align:center;">✅</td>
+          </tr>
+          <tr>
+            <td>Priority Support</td>
+            <td style="text-align:center;">❌</td>
+            <td style="text-align:center;">❌</td>
+            <td style="text-align:center;">✅</td>
+          </tr>
+          <tr>
+            <td>API Access</td>
+            <td style="text-align:center;">❌</td>
+            <td style="text-align:center;">❌</td>
+            <td style="text-align:center;">✅</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </main>
+</div>
+
+<script src="auth.js"></script>
+<script>
+  requireAuth();
+
+  window.addEventListener('DOMContentLoaded', () => {
+    loadUserInfo();
+    setActiveSidebar();
+    highlightCurrentPlan();
+  });
+
+  function highlightCurrentPlan() {
+    const user = getUser();
+    if (!user) return;
+
+    const plan = user.subscriptionPlan || 'Free';
+    const planEl = document.getElementById('currentPlanName');
+    if (planEl) planEl.textContent = `${plan} Plan`;
+
+    const memberSince = document.getElementById('memberSince');
+    if (memberSince && user.createdAt) {
+      memberSince.textContent = new Date(user.createdAt).toLocaleDateString('en-IN', { month: 'long', year: 'numeric' });
+    }
+
+    const btnId = `btn-${plan.toLowerCase()}`;
+    const btn = document.getElementById(btnId);
+    if (btn) {
+      btn.textContent = '✅ Current Plan';
+      btn.disabled = true;
+      btn.style.opacity = '0.7';
+    }
+  }
+
+  function selectPlan(plan) {
+    const user = getUser();
+    if (user?.subscriptionPlan === plan) return;
+    alert(`💳 Payment gateway integration coming soon!\n\nYou selected: ${plan} Plan\n\nFor now, contact us at support@smartpriceai.com to upgrade.`);
+  }
+</script>
+
+</body>
+</html>

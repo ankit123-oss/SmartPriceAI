@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pricing Result — SmartPrice AI</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-logo">
+    <div class="logo-icon" onclick="toggleSidebar()" style="cursor:pointer;">💡</div>
+    SmartPrice <span>AI</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:16px;">
+    <div style="text-align:right;">
+      <div style="font-size:0.85rem;font-weight:600;color:var(--dark);" id="userName">Loading...</div>
+      <div style="font-size:0.75rem;color:var(--gray);" id="shopName">Shop Name</div>
+    </div>
+    <div id="userAvatar" style="width:40px;height:40px;background:linear-gradient(135deg,var(--primary),var(--secondary));border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:1rem;">U</div>
+    <button onclick="logout()" class="btn btn-sm" style="background:var(--bg);border:1px solid var(--border);color:var(--gray);">
+      <i class="fas fa-sign-out-alt"></i> Logout
+    </button>
+  </div>
+</nav>
+
+<div class="dashboard-wrapper">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div style="padding:16px;margin:0 16px 16px;background:rgba(255,255,255,0.06);border-radius:12px;">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div style="width:40px;height:40px;background:linear-gradient(135deg,var(--primary),var(--secondary));border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;" id="sidebarAvatar">U</div>
+        <div>
+          <div style="color:white;font-size:0.85rem;font-weight:600;" id="sidebarName">User</div>
+          <div style="background:var(--secondary);color:white;font-size:0.65rem;padding:2px 8px;border-radius:10px;display:inline-block;margin-top:3px;" id="userPlan">Free</div>
+        </div>
+      </div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Main Menu</div>
+      <a href="dashboard.html" class="sidebar-link">
+        <span class="icon"><i class="fas fa-home"></i></span> Dashboard
+      </a>
+      <a href="add-product.html" class="sidebar-link">
+        <span class="icon"><i class="fas fa-plus-circle"></i></span> Add Product
+      </a>
+      <a href="product.html" class="sidebar-link">
+        <span class="icon"><i class="fas fa-boxes"></i></span> My Products
+      </a>
+      <a href="pricing.html" class="sidebar-link active">
+        <span class="icon"><i class="fas fa-calculator"></i></span> Price Calculator
+      </a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Account</div>
+      <a href="subscription.html" class="sidebar-link">
+        <span class="icon"><i class="fas fa-crown"></i></span> Subscription
+      </a>
+      <a href="contact.html" class="sidebar-link">
+        <span class="icon"><i class="fas fa-headset"></i></span> Support
+      </a>
+      <a href="#" onclick="logout()" class="sidebar-link">
+        <span class="icon"><i class="fas fa-sign-out-alt"></i></span> Logout
+      </a>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <div class="page-header">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;">
+        <div>
+          <h2>🧮 Price Calculator</h2>
+          <p>Calculate pricing without saving — quick price check tool</p>
+        </div>
+        <a href="add-product.html" class="btn btn-primary">
+          <i class="fas fa-plus"></i> Add & Save Product
+        </a>
+      </div>
+    </div>
+
+    <div class="alert" id="alertBox"></div>
+
+    <div style="display:grid;grid-template-columns:1fr 1.2fr;gap:24px;">
+
+      <!-- CALCULATOR FORM -->
+      <div class="card" style="padding:32px;align-self:start;">
+        <h4 style="margin-bottom:24px;display:flex;align-items:center;gap:8px;">
+          <span style="width:32px;height:32px;background:var(--primary-light);border-radius:8px;display:flex;align-items:center;justify-content:center;">⚡</span>
+          Quick Price Calculator
+        </h4>
+
+        <div class="form-group">
+          <label class="form-label">Cost Price (₹) *</label>
+          <div class="input-icon-wrap">
+            <span class="icon"><i class="fas fa-rupee-sign"></i></span>
+            <input type="number" id="costPrice" class="form-control" placeholder="Enter cost price" min="0" step="0.01"/>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Extra Expense Per Item (₹)</label>
+          <div class="input-icon-wrap">
+            <span class="icon"><i class="fas fa-receipt"></i></span>
+            <input type="number" id="extraExpense" class="form-control" placeholder="Packaging, transport etc." min="0" step="0.01"/>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Desired Profit % *</label>
+          <div class="input-icon-wrap">
+            <span class="icon"><i class="fas fa-percent"></i></span>
+            <input type="number" id="desiredProfit" class="form-control" placeholder="e.g. 20" min="0"/>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Demand Level *</label>
+          <select id="demandLevel" class="form-control">
+            <option value="">Select demand level</option>
+            <option value="High">🔥 High Demand (+10%)</option>
+            <option value="Medium">📊 Medium Demand (Normal)</option>
+            <option value="Low">📉 Low Demand (-5%)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Competitor Price (₹) *</label>
+          <div class="input-icon-wrap">
+            <span class="icon"><i class="fas fa-store"></i></span>
+            <input type="number" id="competitorPrice" class="form-control" placeholder="Market price" min="0" step="0.01"/>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Stock Quantity</label>
+          <div class="input-icon-wrap">
+            <span class="icon"><i class="fas fa-cubes"></i></span>
+            <input type="number" id="quantity" class="form-control" placeholder="Number of units" min="0"/>
+          </div>
+        </div>
+
+        <button class="btn btn-primary btn-block btn-lg" onclick="calculatePrice()" id="calcBtn">
+          <i class="fas fa-calculator"></i> Calculate Price
+        </button>
+
+        <button class="btn btn-block" onclick="resetCalculator()" style="margin-top:10px;background:var(--bg);border:1px solid var(--border);color:var(--dark-3);">
+          <i class="fas fa-redo"></i> Reset
+        </button>
+      </div>
+
+      <!-- RESULT PANEL -->
+      <div id="resultPanel">
+
+        <!-- Default -->
+        <div class="card" id="defaultPanel" style="padding:40px;text-align:center;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+          <div style="font-size:4rem;margin-bottom:20px;">🧮</div>
+          <h3 style="margin-bottom:12px;">Quick Price Calculator</h3>
+          <p style="color:var(--gray);max-width:280px;">Enter your product details on the left to instantly calculate the optimal selling price.</p>
+          <div style="margin-top:28px;background:var(--bg);border-radius:12px;padding:20px;width:100%;max-width:300px;">
+            <div style="font-size:0.8rem;font-weight:700;color:var(--gray);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:12px;">Formula Preview</div>
+            <div style="font-size:0.85rem;color:var(--dark-3);line-height:2;">
+              Total Cost = Cost + Expenses<br/>
+              Base Price = Cost × (1 + Profit%)<br/>
+              High Demand = Base × 1.10<br/>
+              Low Demand = Base × 0.95<br/>
+              Discount = Price × 0.90<br/>
+              Min Safe = Cost × 1.05
+            </div>
+          </div>
+        </div>
+
+        <!-- Result -->
+        <div id="calcResult" style="display:none;">
+
+          <!-- Main Result Banner -->
+          <div style="background:linear-gradient(135deg,var(--primary),var(--secondary));border-radius:16px;padding:28px;text-align:center;margin-bottom:20px;color:white;">
+            <div style="font-size:0.85rem;font-weight:600;opacity:0.8;margin-bottom:8px;text-transform:uppercase;letter-spacing:1px;">Suggested Selling Price</div>
+            <div style="font-size:3.5rem;font-weight:800;line-height:1;" id="mainPrice">₹0</div>
+            <div style="font-size:0.9rem;opacity:0.7;margin-top:8px;">AI-Optimized Price</div>
+          </div>
+
+          <!-- Result Cards Grid -->
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;">
+            <div class="result-card green" style="padding:18px;text-align:center;">
+              <div class="result-label">Profit Amount</div>
+              <div class="result-value" style="font-size:1.6rem;" id="res-profit">₹0</div>
+              <div class="result-sub">Per unit</div>
+            </div>
+            <div class="result-card purple" style="padding:18px;text-align:center;">
+              <div class="result-label">Profit Margin</div>
+              <div class="result-value" style="font-size:1.6rem;" id="res-margin">0%</div>
+              <div class="result-sub">Percentage</div>
+            </div>
+            <div class="result-card orange" style="padding:18px;text-align:center;">
+              <div class="result-label">Discount Price</div>
+              <div class="result-value" style="font-size:1.6rem;" id="res-discount">₹0</div>
+              <div class="result-sub">10% off offer</div>
+            </div>
+            <div class="result-card red" style="padding:18px;text-align:center;">
+              <div class="result-label">Min Safe Price</div>
+              <div class="result-value" style="font-size:1.6rem;" id="res-minprice">₹0</div>
+              <div class="result-sub">Never go below</div>
+            </div>
+          </div>
+
+          <!-- Total Cost -->
+          <div class="card" style="padding:16px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;">
+            <span style="font-size:0.9rem;color:var(--gray);font-weight:600;">Total Cost Per Unit</span>
+            <span style="font-size:1.1rem;font-weight:700;color:var(--dark);" id="res-totalcost">₹0</span>
+          </div>
+
+          <!-- Competitor -->
+          <div class="card" style="padding:18px;margin-bottom:14px;border-left:4px solid var(--primary);">
+            <div style="font-size:0.75rem;font-weight:700;color:var(--gray);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;">🏪 Competitor Analysis</div>
+            <p id="res-competitor" style="font-size:0.9rem;color:var(--dark-3);margin:0;"></p>
+          </div>
+
+          <!-- Suggestion -->
+          <div class="card" style="padding:18px;margin-bottom:20px;border-left:4px solid var(--secondary);">
+            <div style="font-size:0.75rem;font-weight:700;color:var(--gray);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;">💡 Business Suggestion</div>
+            <p id="res-suggestion" style="font-size:0.9rem;color:var(--dark-3);margin:0;"></p>
+          </div>
+
+          <a href="add-product.html" class="btn btn-primary btn-block">
+            <i class="fas fa-save"></i> Save This Product
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Product Detail View (when coming from product list) -->
+    <div id="productDetailSection" style="display:none;margin-top:32px;">
+      <div class="card" style="padding:28px;">
+        <h4 style="margin-bottom:20px;">📄 Product Details</h4>
+        <div id="productDetailContent"></div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="auth.js"></script>
+<script src="pricing.js"></script>
+</body>
+</html>

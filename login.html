@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login — SmartPrice AI</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body>
+
+<div class="auth-wrapper">
+
+  <!-- LEFT SIDE -->
+  <div class="auth-left">
+    <div class="auth-left-content">
+      <div class="nav-logo" style="justify-content:center;margin-bottom:32px;">
+        <div class="logo-icon">💡</div>
+        <span style="color:white;font-size:1.5rem;">SmartPrice <span style="color:#60a5fa;">AI</span></span>
+      </div>
+      <h2>Welcome Back!</h2>
+      <p>Log in to your SmartPrice AI dashboard and continue making smarter pricing decisions.</p>
+      <div class="auth-features">
+        <div class="auth-feature-item">
+          <div class="icon">📈</div>
+          <span>View your pricing history</span>
+        </div>
+        <div class="auth-feature-item">
+          <div class="icon">➕</div>
+          <span>Add new products instantly</span>
+        </div>
+        <div class="auth-feature-item">
+          <div class="icon">🤖</div>
+          <span>Get AI-powered suggestions</span>
+        </div>
+        <div class="auth-feature-item">
+          <div class="icon">💰</div>
+          <span>Track your profit growth</span>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px;">
+        <div style="background:rgba(255,255,255,0.08);border-radius:12px;padding:20px;text-align:center;">
+          <div style="font-size:1.8rem;font-weight:800;color:white;">10K+</div>
+          <div style="font-size:0.8rem;color:#64748b;">Shop Owners</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.08);border-radius:12px;padding:20px;text-align:center;">
+          <div style="font-size:1.8rem;font-weight:800;color:white;">32%</div>
+          <div style="font-size:0.8rem;color:#64748b;">Avg Profit Boost</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT SIDE -->
+  <div class="auth-right">
+    <div class="auth-box">
+
+      <div class="auth-logo">
+        <div class="logo-icon">💡</div>
+        SmartPrice <span style="color:var(--primary);">AI</span>
+      </div>
+
+      <h2>Welcome Back 👋</h2>
+      <p class="subtitle">Sign in to your account to continue</p>
+
+      <!-- Alert -->
+      <div class="alert" id="alertBox"></div>
+
+      <!-- Form -->
+      <div id="loginForm">
+
+        <div class="form-group">
+          <label class="form-label">Email Address *</label>
+          <div class="input-icon-wrap">
+            <span class="icon"><i class="fas fa-envelope"></i></span>
+            <input type="email" id="email" class="form-control" placeholder="rahul@gmail.com"/>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Password *</label>
+          <div class="input-icon-wrap">
+            <span class="icon"><i class="fas fa-lock"></i></span>
+            <input type="password" id="password" class="form-control" placeholder="Enter your password"/>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;">
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:0.85rem;color:var(--gray);">
+            <input type="checkbox" style="accent-color:var(--primary);"/>
+            Remember me
+          </label>
+          <a href="#" style="font-size:0.85rem;color:var(--primary);font-weight:500;">Forgot Password?</a>
+        </div>
+
+        <button class="btn btn-primary btn-block btn-lg" onclick="loginUser()" id="loginBtn">
+          <i class="fas fa-sign-in-alt"></i> Sign In
+        </button>
+
+        <div class="auth-divider" style="margin:28px 0;">or</div>
+
+        <!-- Quick Demo Login -->
+        <button class="btn btn-block" onclick="demoLogin()" id="demoBtn"
+          style="background:var(--bg);border:2px solid var(--border);color:var(--dark-3);font-weight:600;">
+          🎯 Try Demo Account
+        </button>
+
+        <p style="text-align:center;margin-top:24px;font-size:0.9rem;color:var(--gray);">
+          Don't have an account?
+          <a href="register.html" style="color:var(--primary);font-weight:600;"> Create Account</a>
+        </p>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const API = 'http://localhost:5000/api';
+
+  // Check if already logged in
+  if (localStorage.getItem('token')) {
+    window.location.href = 'dashboard.html';
+  }
+
+  function showAlert(message, type) {
+    const box = document.getElementById('alertBox');
+    box.className = `alert alert-${type} show`;
+    box.innerHTML = `<i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i> ${message}`;
+    setTimeout(() => box.classList.remove('show'), 5000);
+  }
+
+  async function loginUser() {
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+
+    if (!email || !password) {
+      return showAlert('Please enter email and password', 'error');
+    }
+
+    const btn = document.getElementById('loginBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="loader"></span> Signing In...';
+
+    try {
+      const res = await fetch(`${API}/auth/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password })
+      });
+
+      const data = await res.json();
+
+      if (data.success) {
+        localStorage.setItem('token', data.data.token);
+        localStorage.setItem('user', JSON.stringify(data.data));
+        showAlert('Login successful! Redirecting...', 'success');
+
+        setTimeout(() => {
+          if (data.data.role === 'admin') {
+            window.location.href = 'admin.html';
+          } else {
+            window.location.href = 'dashboard.html';
+          }
+        }, 1200);
+      } else {
+        showAlert(data.message || 'Login failed', 'error');
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Sign In';
+      }
+    } catch (err) {
+      showAlert('Cannot connect to server. Make sure backend is running.', 'error');
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Sign In';
+    }
+  }
+
+  function demoLogin() {
+    document.getElementById('email').value = 'demo@smartprice.ai';
+    document.getElementById('password').value = 'demo123';
+    showAlert('Demo credentials filled! Click Sign In.', 'info');
+  }
+
+  // Enter key support
+  document.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') loginUser();
+  });
+</script>
+
+</body>
+</html>

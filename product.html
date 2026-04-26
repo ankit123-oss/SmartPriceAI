@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Products — SmartPrice AI</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-logo">
+    <div class="logo-icon" onclick="toggleSidebar()" style="cursor:pointer;">💡</div>
+    SmartPrice <span>AI</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:16px;">
+    <div style="text-align:right;">
+      <div style="font-size:0.85rem;font-weight:600;color:var(--dark);" id="userName">Loading...</div>
+      <div style="font-size:0.75rem;color:var(--gray);" id="shopName">Shop Name</div>
+    </div>
+    <div id="userAvatar" style="width:40px;height:40px;background:linear-gradient(135deg,var(--primary),var(--secondary));border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:1rem;">U</div>
+    <button onclick="logout()" class="btn btn-sm" style="background:var(--bg);border:1px solid var(--border);color:var(--gray);">
+      <i class="fas fa-sign-out-alt"></i> Logout
+    </button>
+  </div>
+</nav>
+
+<div class="dashboard-wrapper">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div style="padding:16px;margin:0 16px 16px;background:rgba(255,255,255,0.06);border-radius:12px;">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div style="width:40px;height:40px;background:linear-gradient(135deg,var(--primary),var(--secondary));border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;" id="sidebarAvatar">U</div>
+        <div>
+          <div style="color:white;font-size:0.85rem;font-weight:600;" id="sidebarName">User</div>
+          <div style="background:var(--secondary);color:white;font-size:0.65rem;padding:2px 8px;border-radius:10px;display:inline-block;margin-top:3px;" id="userPlan">Free</div>
+        </div>
+      </div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Main Menu</div>
+      <a href="dashboard.html" class="sidebar-link">
+        <span class="icon"><i class="fas fa-home"></i></span> Dashboard
+      </a>
+      <a href="add-product.html" class="sidebar-link">
+        <span class="icon"><i class="fas fa-plus-circle"></i></span> Add Product
+      </a>
+      <a href="product.html" class="sidebar-link active">
+        <span class="icon"><i class="fas fa-boxes"></i></span> My Products
+      </a>
+      <a href="pricing.html" class="sidebar-link">
+        <span class="icon"><i class="fas fa-calculator"></i></span> Price Calculator
+      </a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Account</div>
+      <a href="subscription.html" class="sidebar-link">
+        <span class="icon"><i class="fas fa-crown"></i></span> Subscription
+      </a>
+      <a href="contact.html" class="sidebar-link">
+        <span class="icon"><i class="fas fa-headset"></i></span> Support
+      </a>
+      <a href="#" onclick="logout()" class="sidebar-link">
+        <span class="icon"><i class="fas fa-sign-out-alt"></i></span> Logout
+      </a>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <div class="page-header">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;">
+        <div>
+          <h2>📦 My Products</h2>
+          <p>View, manage and analyze all your priced products</p>
+        </div>
+        <a href="add-product.html" class="btn btn-primary">
+          <i class="fas fa-plus"></i> Add Product
+        </a>
+      </div>
+    </div>
+
+    <div class="alert" id="alertBox"></div>
+
+    <!-- Search & Filter -->
+    <div class="card" style="margin-bottom:24px;padding:20px;">
+      <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+        <div class="input-icon-wrap" style="flex:1;min-width:200px;">
+          <span class="icon"><i class="fas fa-search"></i></span>
+          <input type="text" id="searchInput" class="form-control" placeholder="Search products..." oninput="filterProducts()"/>
+        </div>
+        <select id="filterDemand" class="form-control" style="width:160px;" onchange="filterProducts()">
+          <option value="">All Demand</option>
+          <option value="High">🔥 High</option>
+          <option value="Medium">📊 Medium</option>
+          <option value="Low">📉 Low</option>
+        </select>
+        <select id="filterCategory" class="form-control" style="width:160px;" onchange="filterProducts()">
+          <option value="">All Categories</option>
+          <option value="Grocery">Grocery</option>
+          <option value="Electronics">Electronics</option>
+          <option value="Clothing">Clothing</option>
+          <option value="Medical">Medical</option>
+          <option value="Food">Food</option>
+          <option value="Other">Other</option>
+        </select>
+        <button onclick="clearFilters()" class="btn btn-sm" style="background:var(--bg);border:1px solid var(--border);color:var(--gray);">
+          <i class="fas fa-times"></i> Clear
+        </button>
+      </div>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="grid-4" style="margin-bottom:24px;">
+      <div class="stat-card">
+        <div class="stat-icon blue"><i class="fas fa-boxes" style="color:var(--primary);"></i></div>
+        <div class="stat-info">
+          <h3 id="statTotal">0</h3>
+          <p>Total Products</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon green"><i class="fas fa-rupee-sign" style="color:var(--secondary);"></i></div>
+        <div class="stat-info">
+          <h3 id="statProfit">₹0</h3>
+          <p>Total Est. Profit</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon purple"><i class="fas fa-chart-pie" style="color:var(--accent);"></i></div>
+        <div class="stat-info">
+          <h3 id="statMargin">0%</h3>
+          <p>Avg Profit Margin</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon orange"><i class="fas fa-fire" style="color:var(--warning);"></i></div>
+        <div class="stat-info">
+          <h3 id="statHighDemand">0</h3>
+          <p>High Demand Items</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Products Table -->
+    <div class="table-wrapper">
+      <div class="table-header">
+        <div class="card-title">📋 Product List</div>
+        <span id="productCount" class="badge badge-primary">0 products</span>
+      </div>
+      <div id="productsContainer">
+        <div style="padding:60px;text-align:center;color:var(--gray);">
+          <div style="font-size:2rem;margin-bottom:8px;">⏳</div>
+          <p>Loading products...</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Delete Modal -->
+    <div id="deleteModal" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);z-index:9999;display:none;align-items:center;justify-content:center;">
+      <div style="background:white;border-radius:16px;padding:32px;max-width:400px;width:90%;text-align:center;">
+        <div style="font-size:3rem;margin-bottom:16px;">🗑️</div>
+        <h3 style="margin-bottom:8px;">Delete Product?</h3>
+        <p style="color:var(--gray);font-size:0.9rem;margin-bottom:24px;">This action cannot be undone. The product and its pricing data will be permanently deleted.</p>
+        <div style="display:flex;gap:12px;justify-content:center;">
+          <button onclick="closeDeleteModal()" class="btn btn-outline">Cancel</button>
+          <button onclick="confirmDelete()" class="btn btn-danger" id="confirmDeleteBtn">Delete</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="auth.js"></script>
+<script src="product.js"></script>
+</body>
+</html>
